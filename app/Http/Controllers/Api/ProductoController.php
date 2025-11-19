@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
-use App\Http\Requests\StoreProductRequest;
+use Illuminate\Http\Request;
 use App\Http\Requests\UpdateProductRequest;
 use Illuminate\Http\JsonResponse;
 
@@ -22,9 +22,10 @@ class ProductController extends Controller
     }
 
     // ➕ POST /api/products - Crear un nuevo producto
-    public function store(StoreProductRequest $request): JsonResponse
+    public function store(Request $request): JsonResponse
     {
-        $product = Product::create($request->validated());
+        // NOTE: replace with proper validation rules as needed
+        $product = Product::create($request->all());
 
         return response()->json([
             'success' => true,
@@ -44,9 +45,11 @@ class ProductController extends Controller
     }
 
     // ✏️ PUT/PATCH /api/products/{id} - Actualizar un producto
-    public function update(UpdateProductRequest $request, Product $product): JsonResponse
+    // ✏️ PUT/PATCH /api/products/{id} - Actualizar un producto
+    public function update(Request $request, Product $product): JsonResponse
     {
-        $product->update($request->validated());
+        // NOTE: replace with proper validation or create App\Http\Requests\UpdateProductRequest
+        $product->update($request->all());
 
         return response()->json([
             'success' => true,
@@ -54,7 +57,6 @@ class ProductController extends Controller
             'data' => $product
         ], 200);
     }
-
     // 🗑️ DELETE /api/products/{id} - Eliminar un producto
     public function destroy(Product $product): JsonResponse
     {
@@ -67,4 +69,5 @@ class ProductController extends Controller
         ], 204);
     }
 }
+
 
